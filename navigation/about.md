@@ -3,6 +3,13 @@ layout: post
 title: About ME
 permalink: /about/
 comments: true
+gallery_images:
+  - IMG_2327.PNG
+  - 6186cdc3-bac4-40f7-abd3-790d59576d53.jpg
+  - 677b5227-5f3f-4968-ad46-4fb5f0153928.jpg
+  - d0222888-8b0b-41c9-8874-75088b3cd7e1.jpg
+  - IMG_7070.HEIC
+  - IMG_0639.HEIC
 ---
 
 ## As a conversation Starter
@@ -13,44 +20,8 @@ Here are some places I have lived. Hello
 Flags are made using Wikipedia images
 </comment>
 
-<style>
-    /* Style looks pretty compact, 
-       - grid-container and grid-item are referenced the code 
-    */
-    .grid-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Dynamic columns */
-        gap: 10px;
-    }
-    .grid-item {
-        text-align: center;
-    }
-    .grid-item img {
-        width: 100%;
-        height: 100px; /* Fixed height for uniformity */
-        object-fit: contain; /* Ensure the image fits within the fixed height */
-    }
-    .grid-item p {
-        margin: 5px 0; /* Add some margin for spacing */
-        color: #000; /* Keep text readable against the light card background */
-    }
-
-    .image-gallery {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 10px;
-        }
-
-    .image-gallery img {
-        max-height: 150px;
-        object-fit: cover;
-        border-radius: 5px;
-    }
-</style>
-
-<!-- This grid_container class is used by CSS styling and the id is used by JavaScript connection -->
-<div class="grid-container" id="grid_container">
+<!-- OCS grammar: shared grid classes style the cards; the id connects JavaScript -->
+<div class="ocs__grid ocs__grid--card" id="grid_container">
     <!-- content will be added here by JavaScript -->
 </div>
 
@@ -65,16 +36,16 @@ Flags are made using Wikipedia images
         {"flag": "4/41/Flag_of_India.svg", "greeting": "Namaste", "description": "India - 10 years"},
     ];
 
-    // 3a. Consider how to update style count for size of container
-    // The grid-template-columns has been defined as dynamic with auto-fill and minmax
+    // 3a. No CSS needed: ocs__grid--card adjusts its columns to the available space
 
     // 3b. Build grid items inside of our container for each row of data
     for (const location of living_in_the_world) {
-        // Create a "div" with "class grid-item" for each row
+        // OCS grammar: each location is a grid cell
         var gridItem = document.createElement("div");
-        gridItem.className = "grid-item";  // This class name connects the gridItem to the CSS style elements
+        gridItem.className = "ocs__grid-cell";
         // Add "img" HTML tag for the flag
         var img = document.createElement("img");
+        img.className = "ocs__image-frame ocs__image-frame--thumbnail"; // OCS grammar: framed flag thumbnail
         img.src = http_source + location.flag; // concatenate the source and flag
         img.alt = location.flag + " Flag"; // add alt text for accessibility
 
@@ -104,7 +75,7 @@ Here is what I did at those places
 Same grid-building technique as the flags above, applied to my school journey. Icons are placeholders from Wikimedia Commons - swap them for real photos of each school whenever I get the chance.
 </comment>
 
-<div class="grid-container" id="grid_container_journey">
+<div class="ocs__grid ocs__grid--card" id="grid_container_journey">
     <!-- content will be added here by JavaScript -->
 </div>
 
@@ -119,15 +90,16 @@ Same grid-building technique as the flags above, applied to my school journey. I
         {"icon": "https://commons.wikimedia.org/wiki/Special:FilePath/Font_Awesome_5_solid_graduation-cap.svg", "title": "🎓 Del Norte High School", "description": "Currently a student - Class of 29, San Diego, CA"},
     ];
 
-    // 3a. Reuse the same dynamic grid-template-columns styling defined above, no extra CSS needed
+    // 3a. Same OCS card grid as the flags above, no extra CSS needed
 
     // 3b. Build grid items inside of our container for each row of data
     for (const stop of journey) {
-        // Create a "div" with "class grid-item" for each row
+        // OCS grammar: each school is a grid cell
         var journeyItem = document.createElement("div");
-        journeyItem.className = "grid-item"; // This class name connects the gridItem to the CSS style elements
+        journeyItem.className = "ocs__grid-cell";
         // Add "img" HTML tag for the school icon
         var journeyImg = document.createElement("img");
+        journeyImg.className = "ocs__image-frame ocs__image-frame--thumbnail"; // OCS grammar: framed icon thumbnail
         journeyImg.src = stop.icon; // set the icon image
         journeyImg.alt = stop.title + " icon"; // add alt text for accessibility
 
@@ -158,14 +130,16 @@ Everything for me, as for many others, revolves around family and faith.
 - The gallery of pics below has some of my family, fun, culture, and faith memories.
 
 <comment>
-Gallery of Pics, scroll to the right for more ...
+Gallery of Pics: the images are listed in gallery_images at the top of this page and laid out by the OCS gallery grid.
 Note: browsers generally cannot display .HEIC images, so IMG_7070.HEIC and IMG_0639.HEIC should be converted to .jpg or .png and re-uploaded so they actually show up in the gallery.
 </comment>
-<div class="image-gallery">
-  <img src="{{site.baseurl}}/images/about/IMG_2327.PNG" alt="Image 1">
-  <img src="{{site.baseurl}}/images/about/6186cdc3-bac4-40f7-abd3-790d59576d53.jpg" alt="Image 2">
-  <img src="{{site.baseurl}}/images/about/677b5227-5f3f-4968-ad46-4fb5f0153928.jpg" alt="Image 3">
-  <img src="{{site.baseurl}}/images/about/d0222888-8b0b-41c9-8874-75088b3cd7e1.jpg" alt="Image 4">
-  <img src="{{site.baseurl}}/images/about/IMG_7070.HEIC" alt="Image 5">
-  <img src="{{site.baseurl}}/images/about/IMG_0639.HEIC" alt="Image 6">
+{% assign gallery_images = page.gallery_images %}
+<div class="ocs__grid ocs__grid--gallery">
+  {% for image in gallery_images %}
+  <div class="ocs__grid-cell">
+    <div class="ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail">
+      <img src="{{site.baseurl}}/images/about/{{image}}" alt="Image {{forloop.index}}">
+    </div>
+  </div>
+  {% endfor %}
 </div>
